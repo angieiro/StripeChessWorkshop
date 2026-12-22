@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="StripeChessWorkshop.Api/StripeChessWorkshop.Api.csproj" />
+  <Project Path="StripeChessWorkshop.Tests/StripeChessWorkshop.Tests.csproj" />
+</Solution>

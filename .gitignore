@@ -1,1 +1,9 @@
+# Personal project notes
 /ROADMAP.md
+
+# .NET build outputs
+bin/
+obj/
+
+# Visual Studio
+.vs/
