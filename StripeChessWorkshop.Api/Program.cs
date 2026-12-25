@@ -1,4 +1,42 @@
+using StripeChessWorkshop.Api.DTOs;
+
 var builder = WebApplication.CreateBuilder(args);
+
+List<WorkshopResponse> workshops = new List<WorkshopResponse>
+{
+    new WorkshopResponse
+    {
+        Id = Guid.NewGuid(),
+        Title = "Chess Basics",
+        StartsAt = DateTimeOffset.UtcNow.AddDays(7),
+        Price = 39.99m,
+        AvailableSeats = 10
+    },
+    new WorkshopResponse
+    {
+        Id = Guid.NewGuid(),
+        Title = "Advanced Chess Strategies I",
+        StartsAt = DateTimeOffset.UtcNow.AddDays(14),
+        Price = 79.99m,
+        AvailableSeats = 5
+    },
+    new WorkshopResponse
+    {
+        Id = Guid.NewGuid(),
+        Title = "Advanced Chess Strategies II",
+        StartsAt = DateTimeOffset.UtcNow.AddDays(3),
+        Price = 89.99m,
+        AvailableSeats = 25
+    },
+    new WorkshopResponse
+    {
+        Id = Guid.NewGuid(),
+        Title = "Advanced Openings",
+        StartsAt = DateTimeOffset.UtcNow.AddDays(-5),
+        Price = 49.99m,
+        AvailableSeats = 15
+    }
+};
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -14,28 +52,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
+app.MapGet("/api/workshops", (bool? upcoming) =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    return (upcoming == true
+        ? workshops.Where(w => w.StartsAt > DateTimeOffset.UtcNow)
+        : workshops).OrderBy(w => w.StartsAt).ToList();
+});
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
