@@ -1,6 +1,11 @@
 @StripeChessWorkshop_HostAddress = http://localhost:5124
 
-GET {{StripeChessWorkshop_HostAddress}}/weatherforecast/
+### Get all workshops
+GET {{StripeChessWorkshop_HostAddress}}/api/workshops
+Accept: application/json
+
+### Get upcoming workshops
+GET {{StripeChessWorkshop_HostAddress}}/api/workshops?upcoming=true
 Accept: application/json
 
 ###

@@ -2,7 +2,7 @@
 
 A .NET 10 booking API in development for a fictional chess academy. Guests will reserve a seat and pay through Stripe Checkout. The central engineering challenge is deciding when to confirm a booking, even if a payment fails or Stripe delivers the same notification twice.
 
-**Current status** — The ASP.NET Core Minimal API and xUnit projects are set up. The API serves the template weather forecast endpoint, and the test project contains one empty test. Booking, persistence and Stripe integration are still planned. No database or Stripe credentials are needed to run the project today.
+**Current status** — Visitors can browse workshops and filter for upcoming sessions. The ASP.NET Core Minimal API uses in-memory sample data. Booking, database persistence and Stripe integration are planned. You can run the API without a database or Stripe credentials.
 
 ## Run locally
 
@@ -16,7 +16,20 @@ dotnet run --project StripeChessWorkshop.Api --launch-profile http
 
 The build restores dependencies. A passing test run currently verifies only that xUnit can discover and execute the placeholder test.
 
-With the API running, open [the sample endpoint](http://localhost:5124/weatherforecast) to see five forecasts in JSON. The [OpenAPI document](http://localhost:5124/openapi/v1.json) is available in Development. Stop the server with Ctrl+C.
+## Browse workshops
+
+With the API running, open either request in your browser.
+
+| Request | Expected result immediately after startup |
+| --- | --- |
+| [GET /api/workshops](http://localhost:5124/api/workshops) | All four sample workshops, including one past session |
+| [GET /api/workshops?upcoming=true](http://localhost:5124/api/workshops?upcoming=true) | Three workshops starting after the current time, nearest first |
+
+Both requests return a JSON array sorted by start time in ascending order. Each workshop includes `id`, `title`, `startsAt`, `price` and `availableSeats`. Passing `upcoming=false` returns all workshops. If no workshops match, the API returns HTTP 200 OK with `[]`.
+
+The API creates the sample workshops once at startup. Their IDs and start times stay the same across requests and change when you restart the application.
+
+The [OpenAPI document](http://localhost:5124/openapi/v1.json) is available in Development. Stop the server with Ctrl+C.
 
 ## Planned booking flow
 
@@ -25,7 +38,7 @@ With the API running, open [the sample endpoint](http://localhost:5124/weatherfo
 3. The guest pays through [Stripe Checkout in a sandbox](https://docs.stripe.com/testing). The project will use test payments only.
 4. The API verifies the webhook signature and checks the payment against the booking. Confirmation must work even if the guest closes the browser before returning from Checkout.
 
-## First two xUnit scenarios
+## Planned xUnit scenarios
 
 | Scenario | Expected behaviour |
 | --- | --- |
